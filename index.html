@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Rivera — Full-Stack Creative Developer</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons via CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration (Preflight disabled to prevent conflicts with Bootstrap 5) -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            corePlugins: {
+                preflight: false, // Prevents Tailwind reset from overriding Bootstrap's base styles
+            },
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans antialiased bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
+
+    <!-- ==========================================
+         STICKY RESPONSIVE NAVBAR (Bootstrap + Tailwind)
+    =========================================== -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 py-3 transition-colors duration-300">
+        <div class="container">
+            <!-- Brand Logo -->
+            <a class="navbar-brand flex items-center gap-2 font-extrabold text-xl tracking-tight text-slate-900 dark:text-white no-underline" href="#home">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/25">
+                    <i class="bi bi-code-slash text-lg"></i>
+                </span>
+                <span>Alex<span class="text-indigo-600 dark:text-indigo-400">.dev</span></span>
+            </a>
+
+            <!-- Right Controls on Mobile (Theme Toggle + Hamburger) -->
+            <div class="flex items-center gap-2 lg:order-2">
+                <!-- Dark / Light Mode Toggle Button -->
+                <button id="themeToggle" type="button" aria-label="Toggle color theme"
+                    class="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition-all duration-200 cursor-pointer">
+                    <i id="themeIcon" class="bi bi-sun-fill text-base"></i>
+                </button>
+
+                <!-- Hire Me CTA (Desktop) -->
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-sm shadow-indigo-600/25 transition-all duration-200 no-underline">
+                    <span>Let's Talk</span>
+                    <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+                <!-- Bootstrap Mobile Menu Toggler -->
+                <button class="navbar-toggler border-0 rounded-xl p-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#portfolioNavbar" aria-controls="portfolioNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="bi bi-list text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Collapsible Navigation Links -->
+            <div class="collapse navbar-collapse lg:order-1" id="portfolioNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1 lg:gap-6 pt-3 lg:pt-0">
+                    <li class="nav-item">
+                        <a class="nav-link font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 px-3 py-2 rounded-lg transition-colors" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 px-3 py-2 rounded-lg transition-colors" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 px-3 py-2 rounded-lg transition-colors" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 px-3 py-2 rounded-lg transition-colors" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 px-3 py-2 rounded-lg transition-colors" href="#experience">Journey</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 px-3 py-2 rounded-lg transition-colors" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         HERO SECTION WITH GRADIENT ACCENTS
+    =========================================== -->
+    <header id="home" class="relative overflow-hidden py-16 md:py-24 lg:py-28">
+        <!-- Decorative Background Gradient Blurs -->
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[42rem] h-[24rem] rounded-full bg-gradient-to-tr from-indigo-600/20 via-violet-600/20 to-cyan-500/20 blur-3xl"></div>
+
+        <div class="container relative z-10">
+            <div class="row align-items-center g-5">
+                <!-- Left Column: Intro Text & CTAs -->
+                <div class="col-lg-7 text-center lg:text-left">
+                    <!-- Availability Pill -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-600 dark:text-indigo-300 text-xs sm:text-sm font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Available for Full-Time &amp; Select Freelance Roles</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+                        Crafting fast, accessible
+                        <span class="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">
+                            digital experiences.
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Hi, I'm <strong class="text-slate-900 dark:text-white font-semibold">Alex Rivera</strong>—a Senior Full-Stack Engineer &amp; UI Architect specializing in scalable React ecosystems, clean design systems, and cloud-native web applications.
+                    </p>
+
+                    <!-- Call-to-Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-10">
+                        <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold shadow-lg shadow-indigo-600/30 transition-all duration-200 no-underline">
+                            <span>Explore My Work</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold border border-slate-300 dark:border-slate-700 transition-all duration-200 no-underline">
+                            <i class="bi bi-envelope"></i>
+                            <span>Get In Touch</span>
+                        </a>
+                    </div>
+
+                    <!-- Social Proof & Quick Links -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-slate-500 dark:text-slate-400">
+                        <span class="text-xs uppercase tracking-wider font-semibold">Connect:</span>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-indigo-500 hover:border-indigo-500/50 transition-all no-underline">
+                            <i class="bi bi-github text-lg"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-indigo-500 hover:border-indigo-500/50 transition-all no-underline">
+                            <i class="bi bi-linkedin text-lg"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-indigo-500 hover:border-indigo-500/50 transition-all no-underline">
+                            <i class="bi bi-twitter-x text-lg"></i>
+                        </a>
+                        <button type="button" id="copyEmailBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-500/50 transition-all cursor-pointer">
+                            <i class="bi bi-clipboard"></i>
+                            <span id="copyEmailText">alex.rivera@devstudio.io</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visual Developer Card / Code Window -->
+                <div class="col-lg-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Glow Backdrop -->
+                        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 opacity-30 blur-xl"></div>
+
+                        <!-- Main Profile & Code Card -->
+                        <div class="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl">
+                            <!-- Top Window Controls -->
+                            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200 dark:border-slate-800">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <span class="text-xs font-mono text-slate-400">developer.config.ts</span>
+                            </div>
+
+                            <!-- Avatar & Identity -->
+                            <div class="flex items-center gap-4 mb-6">
+                                <img src="https://placehold.co/160x160/4f46e5/ffffff?text=AR"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/160x160/1e293b/f8fafc?text=Alex';"
+                                     alt="Alex Rivera Portrait"
+                                     class="w-16 h-16 rounded-2xl object-cover ring-2 ring-indigo-500/40">
+                                <div>
+                                    <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-0.5">Alex Rivera</h2>
+                                    <p class="text-sm text-indigo-600 dark:text-indigo-400 font-medium mb-0">Principal Frontend &amp; Full-Stack Dev</p>
+                                </div>
+                            </div>
+
+                            <!-- Mock Code Snippet -->
+                            <div class="rounded-2xl bg-slate-950 text-slate-200 p-4 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto mb-5 border border-slate-800">
+                                <div><span class="text-violet-400">const</span> <span class="text-cyan-300">engineer</span> = {</div>
+                                <div class="pl-4">focus: [<span class="text-emerald-400">'UI Architecture'</span>, <span class="text-emerald-400">'APIs'</span>],</div>
+                                <div class="pl-4">stack: [<span class="text-amber-300">'TypeScript'</span>, <span class="text-amber-300">'React'</span>, <span class="text-amber-300">'Node'</span>],</div>
+                                <div class="pl-4">coffeeLevel: <span class="text-indigo-400">98</span>,</div>
+                                <div class="pl-4">openToWork: <span class="text-emerald-400">true</span></div>
+                                <div>};</div>
+                            </div>
+
+                            <!-- Mini Key Metrics -->
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60">
+                                    <div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">6+</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Years Exp.</div>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60">
+                                    <div class="text-lg font-extrabold text-violet-600 dark:text-violet-400">45+</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Shipped Apps</div>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60">
+                                    <div class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">99%</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Lighthouse</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         ABOUT SECTION
+    =========================================== -->
+    <section id="about" class="py-16 md:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <!-- Left Highlight Bento Cards -->
+                <div class="col-lg-5">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+                                <i class="bi bi-layers text-xl"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Clean Architecture</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mb-0 leading-relaxed">Modular, testable codebases designed to scale with growing teams.</p>
+                        </div>
+
+                        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="w-11 h-11 rounded-2xl bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-4">
+                                <i class="bi bi-palette text-xl"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Design Systems</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mb-0 leading-relaxed">Pixel-accurate interfaces with WCAG accessibility baked in.</p>
+                        </div>
+
+                        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-4">
+                                <i class="bi bi-lightning-charge text-xl"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Web Performance</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mb-0 leading-relaxed">Sub-second load times, optimized assets, and Core Web Vitals.</p>
+                        </div>
+
+                        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                                <i class="bi bi-cloud-check text-xl"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Cloud &amp; DevOps</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mb-0 leading-relaxed">Automated CI/CD pipelines, Docker containers, and edge deployment.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Narrative -->
+                <div class="col-lg-7">
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 block mb-2">About Me</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-5">
+                        Bridging the gap between thoughtful design and resilient engineering.
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                        Over the past six years, I've partnered with early-stage startups and enterprise product teams to turn ambitious product roadmaps into intuitive web platforms. My approach combines deep frontend craftsmanship with pragmatic backend architecture.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        Whether architecting a multi-tenant SaaS dashboard or fine-tuning micro-interactions, I believe great software should feel effortless to use and joyful to maintain.
+                    </p>
+
+                    <div class="row g-3 pt-2">
+                        <div class="col-sm-6">
+                            <div class="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
+                                <i class="bi bi-geo-alt-fill text-indigo-500"></i>
+                                <span>San Francisco, CA (Remote Friendly)</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
+                                <i class="bi bi-translate text-indigo-500"></i>
+                                <span>English &amp; Spanish</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
+                                <i class="bi bi-mortarboard-fill text-indigo-500"></i>
+                                <span>B.S. in Computer Science</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
+                                <i class="bi bi-check-circle-fill text-emerald-500"></i>
+                                <span>Open to Consulting &amp; Full-Time</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SKILLS SHOWCASE GRID
+    =========================================== -->
+    <section id="skills" class="py-16 md:py-24">
+        <div class="container">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 block mb-2">Technical Arsenal</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">Skills &amp; Technologies</h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Modern tools and battle-tested frameworks I use daily to build production-grade software.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Category 1: Frontend -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="h-100 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-indigo-500/40 transition-all">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                <i class="bi bi-window-sidebar text-lg"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-0">Frontend Development</h3>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span>React / Next.js / TypeScript</span>
+                                    <span class="text-indigo-500">95%</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500" style="width: 95%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span>Tailwind CSS &amp; Bootstrap 5</span>
+                                    <span class="text-indigo-500">98%</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500" style="width: 98%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span>HTML5, Modern CSS &amp; Accessibility</span>
+                                    <span class="text-indigo-500">96%</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500" style="width: 96%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Redux</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Vue 3</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Framer Motion</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Figma</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Backend -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="h-100 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-violet-500/40 transition-all">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+                                <i class="bi bi-hdd-rack text-lg"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-0">Backend &amp; APIs</h3>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span>Node.js / Express / NestJS</span>
+                                    <span class="text-violet-500">92%</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500" style="width: 92%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span>PostgreSQL, MongoDB &amp; Prisma</span>
+                                    <span class="text-violet-500">88%</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500" style="width: 88%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span>REST &amp; GraphQL Architecture</span>
+                                    <span class="text-violet-500">90%</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Python</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">FastAPI</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Redis</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">OAuth2 / JWT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Cloud & Tooling -->
+                <div class="col-md-12 col-lg-4">
+                    <div class="h-100 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-cyan-500/40 transition-all">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                                <i class="bi bi-cpu text-lg"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-0">Cloud, DevOps &amp; QA</h3>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span>Docker, AWS &amp; Vercel</span>
+                                    <span class="text-cyan-500">86%</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500" style="width: 86%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span>GitHub Actions CI/CD</span>
+                                    <span class="text-cyan-500">91%</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500" style="width: 91%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span>Playwright, Jest &amp; Cypress</span>
+                                    <span class="text-cyan-500">89%</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500" style="width: 89%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Git</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Linux</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Terraform</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Vite</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FILTERABLE PROJECTS GALLERY (Bootstrap Cards + Tailwind)
+    =========================================== -->
+    <section id="projects" class="py-16 md:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+        <div class="container">
+            <!-- Header & Filter Buttons -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 block mb-2">Selected Portfolio</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-0">Featured Projects</h2>
+                </div>
+
+                <!-- Interactive Filter Controls -->
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+                    <button type="button" data-filter="all"
+                        class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all cursor-pointer">
+                        All Projects
+                    </button>
+                    <button type="button" data-filter="fullstack"
+                        class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer">
+                        Full-Stack
+                    </button>
+                    <button type="button" data-filter="frontend"
+                        class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer">
+                        Frontend &amp; UI
+                    </button>
+                    <button type="button" data-filter="ai"
+                        class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer">
+                        AI &amp; Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bootstrap Grid of Cards -->
+            <div class="row g-4" id="projectsGrid">
+                <!-- Project 1 -->
+                <div class="col-md-6 col-lg-4 project-item transition-all duration-300" data-category="fullstack">
+                    <div class="card h-100 rounded-3xl overflow-hidden bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-indigo-500/40 transition-all duration-300">
+                        <div class="relative overflow-hidden">
+                            <img src="https://placehold.co/640x360/312e81/e0e7ff?text=PulseMetrics+SaaS"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/640x360/1e293b/f8fafc?text=PulseMetrics';"
+                                 class="card-img-top w-full h-48 object-cover transition-transform duration-500 hover:scale-105"
+                                 alt="PulseMetrics Analytics Platform">
+                            <span class="position-absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/75 text-indigo-300 backdrop-blur-md">
+                                Full-Stack
+                            </span>
+                        </div>
+                        <div class="card-body p-6 flex flex-col">
+                            <h3 class="card-title text-xl font-bold text-slate-900 dark:text-white mb-2">PulseMetrics Cloud</h3>
+                            <p class="card-text text-sm text-slate-600 dark:text-slate-400 mb-4 flex-grow">
+                                Real-time product telemetry and funnel analytics dashboard processing 5M+ daily events with sub-100ms query latency.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">Next.js</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">PostgreSQL</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">Tailwind</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-200/70 dark:border-slate-800">
+                                <button type="button"
+                                    class="preview-project-btn inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                                    data-title="PulseMetrics Cloud"
+                                    data-role="Lead Full-Stack Architect"
+                                    data-desc="Built an end-to-end event ingestion pipeline and customizable executive dashboard featuring live cohort retention charts, role-based access control, and automated Slack anomaly alerts."
+                                    data-stack="Next.js 14, TypeScript, Node.js, ClickHouse, PostgreSQL, Tailwind CSS">
+                                    <span>Case Study</span>
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </button>
+                                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Source Code" class="text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+                                    <i class="bi bi-github text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="col-md-6 col-lg-4 project-item transition-all duration-300" data-category="ai">
+                    <div class="card h-100 rounded-3xl overflow-hidden bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-indigo-500/40 transition-all duration-300">
+                        <div class="relative overflow-hidden">
+                            <img src="https://placehold.co/640x360/4c1d95/ede9fe?text=SynthDocs+AI+Workspace"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/640x360/1e293b/f8fafc?text=SynthDocs+AI';"
+                                 class="card-img-top w-full h-48 object-cover transition-transform duration-500 hover:scale-105"
+                                 alt="SynthDocs AI Knowledge Base">
+                            <span class="position-absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/75 text-violet-300 backdrop-blur-md">
+                                AI &amp; Data
+                            </span>
+                        </div>
+                        <div class="card-body p-6 flex flex-col">
+                            <h3 class="card-title text-xl font-bold text-slate-900 dark:text-white mb-2">SynthDocs AI</h3>
+                            <p class="card-text text-sm text-slate-600 dark:text-slate-400 mb-4 flex-grow">
+                                Semantic document intelligence workspace enabling engineering teams to query RFCs, API specs, and diagrams with inline citations.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-violet-500/10 text-violet-600 dark:text-violet-300">React</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-violet-500/10 text-violet-600 dark:text-violet-300">Python</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-violet-500/10 text-violet-600 dark:text-violet-300">Vector DB</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-200/70 dark:border-slate-800">
+                                <button type="button"
+                                    class="preview-project-btn inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                                    data-title="SynthDocs AI"
+                                    data-role="AI Product Engineer"
+                                    data-desc="Designed a hybrid keyword + vector retrieval pipeline with streaming markdown responses, source paragraph highlighting, and collaborative team workspaces."
+                                    data-stack="React, TypeScript, FastAPI, pgvector, Redis, Bootstrap 5">
+                                    <span>Case Study</span>
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </button>
+                                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Source Code" class="text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+                                    <i class="bi bi-github text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="col-md-6 col-lg-4 project-item transition-all duration-300" data-category="frontend">
+                    <div class="card h-100 rounded-3xl overflow-hidden bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-indigo-500/40 transition-all duration-300">
+                        <div class="relative overflow-hidden">
+                            <img src="https://placehold.co/640x360/0e7490/cffafe?text=Aether+UI+Design+Kit"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/640x360/1e293b/f8fafc?text=Aether+UI';"
+                                 class="card-img-top w-full h-48 object-cover transition-transform duration-500 hover:scale-105"
+                                 alt="Aether UI Design System">
+                            <span class="position-absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/75 text-cyan-300 backdrop-blur-md">
+                                Frontend &amp; UI
+                            </span>
+                        </div>
+                        <div class="card-body p-6 flex flex-col">
+                            <h3 class="card-title text-xl font-bold text-slate-900 dark:text-white mb-2">Aether UI Kit</h3>
+                            <p class="card-text text-sm text-slate-600 dark:text-slate-400 mb-4 flex-grow">
+                                Open-source accessible component library with 50+ composable primitives, zero-runtime theme tokens, and Storybook docs.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-cyan-500/10 text-cyan-600 dark:text-cyan-300">TypeScript</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-cyan-500/10 text-cyan-600 dark:text-cyan-300">Tailwind CSS</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-cyan-500/10 text-cyan-600 dark:text-cyan-300">ARIA</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-200/70 dark:border-slate-800">
+                                <button type="button"
+                                    class="preview-project-btn inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                                    data-title="Aether UI Kit"
+                                    data-role="Creator & Maintainer"
+                                    data-desc="Created a keyboard-navigable UI library following WAI-ARIA authoring practices, complete with automated visual regression testing and dark mode CSS variables."
+                                    data-stack="React, TypeScript, Tailwind CSS, Radix Primitives, Storybook">
+                                    <span>Case Study</span>
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </button>
+                                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Source Code" class="text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+                                    <i class="bi bi-github text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="col-md-6 col-lg-4 project-item transition-all duration-300" data-category="fullstack">
+                    <div class="card h-100 rounded-3xl overflow-hidden bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-indigo-500/40 transition-all duration-300">
+                        <div class="relative overflow-hidden">
+                            <img src="https://placehold.co/640x360/065f46/d1fae5?text=NomadPay+Fintech"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/640x360/1e293b/f8fafc?text=NomadPay';"
+                                 class="card-img-top w-full h-48 object-cover transition-transform duration-500 hover:scale-105"
+                                 alt="NomadPay Multi-Currency Treasury">
+                            <span class="position-absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/75 text-emerald-300 backdrop-blur-md">
+                                Full-Stack
+                            </span>
+                        </div>
+                        <div class="card-body p-6 flex flex-col">
+                            <h3 class="card-title text-xl font-bold text-slate-900 dark:text-white mb-2">NomadPay Treasury</h3>
+                            <p class="card-text text-sm text-slate-600 dark:text-slate-400 mb-4 flex-grow">
+                                Cross-border invoicing and multi-currency expense platform built for distributed remote teams and independent contractors.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">Node.js</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">Stripe API</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">React</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-200/70 dark:border-slate-800">
+                                <button type="button"
+                                    class="preview-project-btn inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                                    data-title="NomadPay Treasury"
+                                    data-role="Senior Full-Stack Developer"
+                                    data-desc="Implemented double-entry ledger reconciliation, instant FX rate locks, automated PDF tax receipts, and webhook idempotency guarantees."
+                                    data-stack="React, Node.js, Express, PostgreSQL, Stripe Connect, Docker">
+                                    <span>Case Study</span>
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </button>
+                                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Source Code" class="text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+                                    <i class="bi bi-github text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="col-md-6 col-lg-4 project-item transition-all duration-300" data-category="frontend">
+                    <div class="card h-100 rounded-3xl overflow-hidden bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-indigo-500/40 transition-all duration-300">
+                        <div class="relative overflow-hidden">
+                            <img src="https://placehold.co/640x360/1e3a8a/dbeafe?text=Kinetix+Studio+3D"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/640x360/1e293b/f8fafc?text=Kinetix+Studio';"
+                                 class="card-img-top w-full h-48 object-cover transition-transform duration-500 hover:scale-105"
+                                 alt="Kinetix Interactive Product Configurator">
+                            <span class="position-absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/75 text-cyan-300 backdrop-blur-md">
+                                Frontend &amp; UI
+                            </span>
+                        </div>
+                        <div class="card-body p-6 flex flex-col">
+                            <h3 class="card-title text-xl font-bold text-slate-900 dark:text-white mb-2">Kinetix Configurator</h3>
+                            <p class="card-text text-sm text-slate-600 dark:text-slate-400 mb-4 flex-grow">
+                                Interactive hardware customizer allowing buyers to inspect finishes, swap modular parts, and generate instant BOM quotes.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-cyan-500/10 text-cyan-600 dark:text-cyan-300">Three.js</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-cyan-500/10 text-cyan-600 dark:text-cyan-300">Vue 3</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-cyan-500/10 text-cyan-600 dark:text-cyan-300">GSAP</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-200/70 dark:border-slate-800">
+                                <button type="button"
+                                    class="preview-project-btn inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                                    data-title="Kinetix Configurator"
+                                    data-role="Creative Frontend Engineer"
+                                    data-desc="Engineered a 60fps WebGL product viewer with responsive touch gestures, dynamic lighting presets, and shareable URL state serialization."
+                                    data-stack="Vue 3, Three.js, TypeScript, Tailwind CSS, Vite">
+                                    <span>Case Study</span>
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </button>
+                                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Source Code" class="text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+                                    <i class="bi bi-github text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="col-md-6 col-lg-4 project-item transition-all duration-300" data-category="ai">
+                    <div class="card h-100 rounded-3xl overflow-hidden bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-indigo-500/40 transition-all duration-300">
+                        <div class="relative overflow-hidden">
+                            <img src="https://placehold.co/640x360/701a75/fae8ff?text=Veloce+Forecast+Engine"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/640x360/1e293b/f8fafc?text=Veloce+Forecast';"
+                                 class="card-img-top w-full h-48 object-cover transition-transform duration-500 hover:scale-105"
+                                 alt="Veloce Demand Forecasting">
+                            <span class="position-absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/75 text-violet-300 backdrop-blur-md">
+                                AI &amp; Data
+                            </span>
+                        </div>
+                        <div class="card-body p-6 flex flex-col">
+                            <h3 class="card-title text-xl font-bold text-slate-900 dark:text-white mb-2">Veloce Forecast</h3>
+                            <p class="card-text text-sm text-slate-600 dark:text-slate-400 mb-4 flex-grow">
+                                Predictive supply-chain visualization dashboard helping retail operators simulate seasonal inventory scenarios.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-violet-500/10 text-violet-600 dark:text-violet-300">D3.js</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-violet-500/10 text-violet-600 dark:text-violet-300">Next.js</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-violet-500/10 text-violet-600 dark:text-violet-300">GraphQL</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-200/70 dark:border-slate-800">
+                                <button type="button"
+                                    class="preview-project-btn inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                                    data-title="Veloce Forecast"
+                                    data-role="Data Visualization Engineer"
+                                    data-desc="Built interactive confidence-interval time-series charts using D3.js and React, reducing inventory overstock by 22% across pilot stores."
+                                    data-stack="Next.js, D3.js, GraphQL, Python, AWS Lambda">
+                                    <span>Case Study</span>
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </button>
+                                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Source Code" class="text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+                                    <i class="bi bi-github text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         EXPERIENCE & EDUCATION TIMELINE
+    =========================================== -->
+    <section id="experience" class="py-16 md:py-24">
+        <div class="container">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 block mb-2">Career Path</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">Experience &amp; Education</h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Roles, milestones, and academic foundations that shaped my engineering craft.
+                </p>
+            </div>
+
+            <div class="row g-5">
+                <!-- Work Experience Column -->
+                <div class="col-lg-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <i class="bi bi-briefcase-fill text-lg"></i>
+                        </span>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-0">Work Experience</h3>
+                    </div>
+
+                    <div class="relative pl-6 border-l-2 border-indigo-500/30 space-y-6">
+                        <!-- Timeline Item 1 -->
+                        <div class="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                            <span class="absolute -left-[33px] top-7 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">2023 — Present</span>
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">San Francisco, CA</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-0.5">Staff Frontend Engineer</h4>
+                            <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mb-3">Linearity Cloud Systems</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-0 leading-relaxed">
+                                Leading frontend architecture for the core observability suite. Reduced bundle size by 38% and spearheaded adoption of a unified design system across 6 product squads.
+                            </p>
+                        </div>
+
+                        <!-- Timeline Item 2 -->
+                        <div class="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                            <span class="absolute -left-[33px] top-7 w-4 h-4 rounded-full bg-violet-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2021 — 2023</span>
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Remote</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-0.5">Full-Stack Software Engineer</h4>
+                            <p class="text-sm font-semibold text-violet-600 dark:text-violet-400 mb-3">Vanguard FinTech Labs</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-0 leading-relaxed">
+                                Built customer-facing payment workflows, automated KYC onboarding flows, and Node.js microservices handling $40M+ in annual transaction volume.
+                            </p>
+                        </div>
+
+                        <!-- Timeline Item 3 -->
+                        <div class="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                            <span class="absolute -left-[33px] top-7 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2019 — 2021</span>
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Austin, TX</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-0.5">UI / Web Developer</h4>
+                            <p class="text-sm font-semibold text-cyan-600 dark:text-cyan-400 mb-3">PixelForge Digital Agency</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-0 leading-relaxed">
+                                Delivered responsive marketing sites, e-commerce storefronts, and interactive prototypes for 20+ B2B and consumer brands.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education & Certifications Column -->
+                <div class="col-lg-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+                            <i class="bi bi-mortarboard-fill text-lg"></i>
+                        </span>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-0">Education &amp; Credentials</h3>
+                    </div>
+
+                    <div class="relative pl-6 border-l-2 border-violet-500/30 space-y-6">
+                        <!-- Education Item 1 -->
+                        <div class="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                            <span class="absolute -left-[33px] top-7 w-4 h-4 rounded-full bg-violet-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-600 dark:text-violet-300">2015 — 2019</span>
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">GPA: 3.9 / 4.0</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-0.5">B.S. in Computer Science</h4>
+                            <p class="text-sm font-semibold text-violet-600 dark:text-violet-400 mb-3">University of Texas at Austin</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-0 leading-relaxed">
+                                Specialized in Human-Computer Interaction, Distributed Systems, and Software Engineering. President of the ACM Web Development SIG.
+                            </p>
+                        </div>
+
+                        <!-- Certification Item 2 -->
+                        <div class="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                            <span class="absolute -left-[33px] top-7 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2023</span>
+                                <span class="text-xs font-medium text-emerald-500 font-semibold">Verified</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-0.5">AWS Certified Solutions Architect — Associate</h4>
+                            <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mb-3">Amazon Web Services</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-0 leading-relaxed">
+                                Validated expertise in designing fault-tolerant, serverless, and cost-optimized cloud architectures on AWS.
+                            </p>
+                        </div>
+
+                        <!-- Certification Item 3 -->
+                        <div class="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                            <span class="absolute -left-[33px] top-7 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2022</span>
+                                <span class="text-xs font-medium text-emerald-500 font-semibold">Verified</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-0.5">Web Accessibility Specialist (WAS)</h4>
+                            <p class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 mb-3">IAAP Certification</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-0 leading-relaxed">
+                                Deep proficiency in WCAG 2.2 AA/AAA auditing, screen-reader testing, and inclusive interface engineering.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CONTACT FORM WITH VALIDATION & TOAST
+    =========================================== -->
+    <section id="contact" class="py-16 md:py-24 bg-white dark:bg-slate-900/50 border-t border-slate-200/80 dark:border-slate-800/80">
+        <div class="container">
+            <div class="row g-5 align-items-stretch">
+                <!-- Left Contact Info Panel -->
+                <div class="col-lg-5">
+                    <div class="h-100 rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-slate-900 text-white p-8 sm:p-10 flex flex-col justify-between shadow-xl">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold uppercase tracking-wider mb-4">Get In Touch</span>
+                            <h2 class="text-3xl font-extrabold mb-4">Let's build something remarkable together.</h2>
+                            <p class="text-indigo-100 text-sm sm:text-base leading-relaxed mb-8">
+                                Have a project in mind, looking for a senior engineer to join your team, or just want to say hello? Drop a message and I'll respond within 24 hours.
+                            </p>
+
+                            <div class="space-y-5">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                                        <i class="bi bi-envelope-fill"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-indigo-200 uppercase font-semibold">Email</div>
+                                        <div class="text-sm font-medium">alex.rivera@devstudio.io</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                                        <i class="bi bi-geo-alt-fill"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-indigo-200 uppercase font-semibold">Location</div>
+                                        <div class="text-sm font-medium">San Francisco, CA — PST (UTC-8)</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                                        <i class="bi bi-calendar-check-fill"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-indigo-200 uppercase font-semibold">Availability</div>
+                                        <div class="text-sm font-medium">Open for Q1/Q2 opportunities</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-8 mt-8 border-t border-white/15 flex items-center gap-3">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/25 flex items-center justify-center text-white transition-colors no-underline">
+                                <i class="bi bi-github"></i>
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/25 flex items-center justify-center text-white transition-colors no-underline">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/25 flex items-center justify-center text-white transition-colors no-underline">
+                                <i class="bi bi-twitter-x"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Contact Form -->
+                <div class="col-lg-7">
+                    <div class="h-100 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm">
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Send a Message</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">All fields marked with * are required.</p>
+
+                        <form id="contactForm" class="needs-validation" novalidate>
+                            <div class="row g-4">
+                                <!-- Full Name -->
+                                <div class="col-md-6">
+                                    <label for="senderName" class="form-label text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">Full Name *</label>
+                                    <input type="text" id="senderName" required minlength="2" placeholder="Jane Doe"
+                                        class="form-control rounded-xl bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white py-2.5 px-3.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+                                    <div class="invalid-feedback text-xs">Please enter your name (at least 2 characters).</div>
+                                </div>
+
+                                <!-- Email Address -->
+                                <div class="col-md-6">
+                                    <label for="senderEmail" class="form-label text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">Email Address *</label>
+                                    <input type="email" id="senderEmail" required placeholder="jane@company.com"
+                                        class="form-control rounded-xl bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white py-2.5 px-3.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+                                    <div class="invalid-feedback text-xs">Please enter a valid email address.</div>
+                                </div>
+
+                                <!-- Inquiry Type -->
+                                <div class="col-12">
+                                    <label for="inquirySubject" class="form-label text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">Project or Inquiry Type *</label>
+                                    <select id="inquirySubject" required
+                                        class="form-select rounded-xl bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white py-2.5 px-3.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+                                        <option value="" selected disabled>Choose an option...</option>
+                                        <option value="Full-Time Role">Full-Time Engineering Opportunity</option>
+                                        <option value="Freelance Web App">Freelance / Contract Web Application</option>
+                                        <option value="UI/UX Architecture">Design System &amp; Frontend Consulting</option>
+                                        <option value="General">General Question / Networking</option>
+                                    </select>
+                                    <div class="invalid-feedback text-xs">Please select an inquiry topic.</div>
+                                </div>
+
+                                <!-- Message Body -->
+                                <div class="col-12">
+                                    <label for="senderMessage" class="form-label text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">Message *</label>
+                                    <textarea id="senderMessage" rows="4" required minlength="15" placeholder="Tell me about your timeline, goals, or role..."
+                                        class="form-control rounded-xl bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white py-2.5 px-3.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"></textarea>
+                                    <div class="invalid-feedback text-xs">Please provide a message of at least 15 characters.</div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="col-12 pt-2">
+                                    <button type="submit" id="submitContactBtn"
+                                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold shadow-lg shadow-indigo-600/25 transition-all duration-200 border-0 cursor-pointer">
+                                        <i class="bi bi-send-fill"></i>
+                                        <span>Send Message</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="py-8 border-t border-slate-200 dark:border-slate-800 text-center sm:text-left">
+        <div class="container flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-slate-500 dark:text-slate-400">
+                &copy; <span id="currentYear"></span> <strong class="text-slate-800 dark:text-slate-200">Alex Rivera</strong>. Built with HTML, Bootstrap 5 &amp; Tailwind CSS.
+            </div>
+            <a href="#home" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline no-underline">
+                <span>Back to top</span>
+                <i class="bi bi-arrow-up-circle"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         PROJECT CASE STUDY MODAL (Bootstrap Modal)
+    =========================================== -->
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white shadow-2xl">
+                <div class="modal-header border-b border-slate-200 dark:border-slate-800 px-6 py-4">
+                    <div>
+                        <span id="projectModalRole" class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block">Role</span>
+                        <h5 class="modal-title text-xl font-extrabold" id="projectModalTitle">Project Title</h5>
+                    </div>
+                    <button type="button" class="btn-close dark:invert" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body px-6 py-5">
+                    <p id="projectModalDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4"></p>
+                    <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Tech Stack</div>
+                        <div id="projectModalStack" class="text-sm font-medium text-slate-800 dark:text-slate-200"></div>
+                    </div>
+                </div>
+                <div class="modal-footer border-t border-slate-200 dark:border-slate-800 px-6 py-3">
+                    <button type="button" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold border-0 cursor-pointer" data-bs-dismiss="modal">Close</button>
+                    <a href="#contact" data-bs-dismiss="modal" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold no-underline">Request Demo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TOAST NOTIFICATION CONTAINER (Bootstrap Toast)
+    =========================================== -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-4 z-50">
+        <div id="portfolioToast" class="toast rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xl" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-transparent border-b border-slate-200/70 dark:border-slate-800 text-slate-900 dark:text-white rounded-t-2xl">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 me-2"></span>
+                <strong class="me-auto text-sm" id="toastTitle">Notification</strong>
+                <small class="text-slate-400">Just now</small>
+                <button type="button" class="btn-close dark:invert" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body text-sm text-slate-600 dark:text-slate-300" id="toastBody">
+                Action completed successfully.
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle (includes Popper for Collapse, Modal, Toast) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Portfolio Interactive Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                // 1. Set current year in footer
+                const yearEl = document.getElementById('currentYear');
+                if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+                // 2. Initialize Bootstrap Toast helper
+                const toastEl = document.getElementById('portfolioToast');
+                const toastTitleEl = document.getElementById('toastTitle');
+                const toastBodyEl = document.getElementById('toastBody');
+                const bsToast = toastEl ? new bootstrap.Toast(toastEl, { delay: 4000 }) : null;
+
+                function showNotification(title, message) {
+                    if (!bsToast) return;
+                    toastTitleEl.textContent = title;
+                    toastBodyEl.textContent = message;
+                    bsToast.show();
+                }
+
+                // 3. Dark / Light Mode Toggle (syncs Tailwind 'dark' class & Bootstrap 'data-bs-theme')
+                const htmlEl = document.documentElement;
+                const themeToggleBtn = document.getElementById('themeToggle');
+                const themeIcon = document.getElementById('themeIcon');
+
+                function applyTheme(isDark) {
+                    if (isDark) {
+                        htmlEl.classList.add('dark');
+                        htmlEl.setAttribute('data-bs-theme', 'dark');
+                        themeIcon.className = 'bi bi-sun-fill text-base';
+                    } else {
+                        htmlEl.classList.remove('dark');
+                        htmlEl.setAttribute('data-bs-theme', 'light');
+                        themeIcon.className = 'bi bi-moon-stars-fill text-base';
+                    }
+                }
+
+                // Initialize default dark mode state cleanly
+                applyTheme(htmlEl.classList.contains('dark'));
+
+                themeToggleBtn?.addEventListener('click', () => {
+                    const nextIsDark = !htmlEl.classList.contains('dark');
+                    applyTheme(nextIsDark);
+                });
+
+                // 4. Auto-close mobile navbar when a link is clicked
+                const navCollapse = document.getElementById('portfolioNavbar');
+                const navLinks = document.querySelectorAll('#portfolioNavbar .nav-link');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (navCollapse && navCollapse.classList.contains('show')) {
+                            const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+                            bsCollapse?.hide();
+                        }
+                    });
+                });
+
+                // 5. Copy Email Button (uses fallback execCommand for iframe compatibility)
+                const copyEmailBtn = document.getElementById('copyEmailBtn');
+                const copyEmailText = document.getElementById('copyEmailText');
+                copyEmailBtn?.addEventListener('click', () => {
+                    const email = copyEmailText.textContent.trim();
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = email;
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand('copy');
+                        showNotification('Email Copied', `${email} copied to your clipboard.`);
+                    } catch (err) {
+                        showNotification('Contact Email', `Reach me at ${email}`);
+                    } finally {
+                        document.body.removeChild(tempInput);
+                    }
+                });
+
+                // 6. Interactive Project Category Filtering
+                const filterButtons = document.querySelectorAll('.filter-btn');
+                const projectItems = document.querySelectorAll('.project-item');
+
+                filterButtons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const selectedFilter = btn.getAttribute('data-filter');
+
+                        // Update active pill styling
+                        filterButtons.forEach(b => {
+                            b.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                            b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                        });
+                        btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                        btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+
+                        // Filter project cards
+                        projectItems.forEach(item => {
+                            const category = item.getAttribute('data-category');
+                            if (selectedFilter === 'all' || category === selectedFilter) {
+                                item.classList.remove('d-none');
+                            } else {
+                                item.classList.add('d-none');
+                            }
+                        });
+                    });
+                });
+
+                // 7. Project Case Study Modal Trigger
+                const projectModalEl = document.getElementById('projectModal');
+                const bsProjectModal = projectModalEl ? new bootstrap.Modal(projectModalEl) : null;
+                const previewButtons = document.querySelectorAll('.preview-project-btn');
+
+                previewButtons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        if (!bsProjectModal) return;
+                        document.getElementById('projectModalTitle').textContent = btn.dataset.title || '';
+                        document.getElementById('projectModalRole').textContent = btn.dataset.role || '';
+                        document.getElementById('projectModalDesc').textContent = btn.dataset.desc || '';
+                        document.getElementById('projectModalStack').textContent = btn.dataset.stack || '';
+                        bsProjectModal.show();
+                    });
+                });
+
+                // 8. Contact Form Validation & Toast Feedback
+                const contactForm = document.getElementById('contactForm');
+                contactForm?.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    if (!contactForm.checkValidity()) {
+                        contactForm.classList.add('was-validated');
+                        return;
+                    }
+
+                    const senderName = document.getElementById('senderName').value.trim();
+                    showNotification(
+                        'Message Sent!',
+                        `Thanks ${senderName}, your message has been received. I'll get back to you shortly.`
+                    );
+
+                    contactForm.reset();
+                    contactForm.classList.remove('was-validated');
+                });
+            } catch (error) {
+                console.error('Portfolio initialization error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
